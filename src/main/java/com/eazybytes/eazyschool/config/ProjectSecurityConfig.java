@@ -30,10 +30,12 @@ public class ProjectSecurityConfig {
         http.csrf((csrf) -> csrf.disable())
                 .authorizeHttpRequests((requests) -> requests.requestMatchers("/dashboard").permitAll()
                         .requestMatchers("/", "/home", "/holidays/**", "/contact", "/saveMsg",
-                                "/courses", "/about", "/assets/**","/login/**").permitAll())
-                //.formLogin(Customizer.withDefaults())
-                .formLogin(flc->flc.loginPage("/login").usernameParameter("userid").passwordParameter("secretPwd")
-                        .defaultSuccessUrl("/dashboard").failureUrl("/login?error=true"))
+                                "/courses", "/about", "/assets/**","/login/**").permitAll()) //login
+                .formLogin(Customizer.withDefaults())
+//                .formLogin(flc->flc.loginPage("/login").usernameParameter("userid").passwordParameter("secretPwd")
+//                        .defaultSuccessUrl("/dashboard").failureUrl("/login?error=true")
+//                        .successHandler(authenticationSuccessHandler)
+//                        .failureHandler(authenticationFailureHandler))
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();
