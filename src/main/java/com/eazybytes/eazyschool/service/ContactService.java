@@ -1,28 +1,31 @@
 package com.eazybytes.eazyschool.service;
 
 import com.eazybytes.eazyschool.model.Contact;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.annotation.Scope;
+import com.eazybytes.eazyschool.repository.ContactRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.annotation.ApplicationScope;
-import org.springframework.web.context.annotation.RequestScope;
-import org.springframework.web.context.annotation.SessionScope;
 
 /*
 @Slf4j, is a Lombok-provided annotation that will automatically generate an SLF4J
 Logger static property in the class at compilation time.
 * */
-@Slf4j
 @Service
 // @RequestScope
 // @SessionScope
 @ApplicationScope
 public class ContactService {
 
+    private static final Logger log = LoggerFactory.getLogger(ContactService.class);
+    private final ContactRepository contactRepository;
     private int counter = 0;
 
-    public ContactService(){
-        System.out.println("Contact Service Bean initialized");
+    @Autowired
+    public ContactService(ContactRepository contactRepository) {
+        this.contactRepository = contactRepository;
+        log.info("Contact Service Bean initialized");
     }
 
     /**
@@ -31,9 +34,9 @@ public class ContactService {
      * @return boolean
      */
     public boolean saveMessageDetails(Contact contact){
-        boolean isSaved = true;
-        //TODO - Need to persist the data into the DB table
-        log.info(contact.toString());
+        Contact savedContact = contactRepository.save(contact);
+        boolean isSaved = savedContact != null;
+        log.info("Contact saved into database: {}", isSaved);
         return isSaved;
     }
 
